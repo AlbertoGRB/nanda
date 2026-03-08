@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Carta para Nanda 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #2b0013;
+    --bg2: #4a001f;
+    --card: #fff0f6;
+    --ink: #3a0012;
+    --accent: #ff1f6b;
+    --glow: #ff7abf;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 50% 0%, rgba(255, 71, 144, .12), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+  color: var(--ink);
+  font-family: 'Poppins', system-ui, Arial;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+  .center {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .gate-card,
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(255, 31, 107, .35);
+    padding: 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover {
+    width: 100%;
+    height: 360px;
+    border-radius: 18px;
+    object-fit: cover;
+    object-position: center;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 20px rgba(255, 31, 107, .4);
+  }
+
+  .muted {
+    color: #555;
+    font-size: 16px;
+  }
+
+  .content {
+    font-size: 18px;
+    line-height: 1.9;
+    margin-top: 10px;
+    color: #3a0012;
+  }
+
+  .content p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    justify-content: center;
+  }
+
+  button {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(135deg, #ff1f6b, #ff7abf);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(255, 71, 144, .4);
+    transition: transform .1s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  h1 {
+    font-size: 30px;
+    margin: 18px 0 8px;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--glow);
+  }
+
+  .rain-area {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -10;
+    opacity: .9;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    top: -40px;
+    animation: fall linear forwards, sway ease-in-out infinite;
+    will-change: top, transform, opacity;
+    text-shadow: 0 6px 14px rgba(0, 0, 0, .25);
+  }
+
+  @keyframes fall {
+    to {
+      top: 110vh;
+      opacity: 0;
+    }
+  }
+
+  @keyframes sway {
+    0% {
+      transform: translateX(0);
+    }
+
+    50% {
+      transform: translateX(20px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .music-card {
+    background: #ffe6ef;
+    padding: 16px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 6px 18px rgba(255, 0, 90, 0.15);
+  }
+
+  .carousel {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .carousel-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: #000;
+  }
+
+  .carousel-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+  }
+
+  .carousel-img.active {
+    opacity: 1;
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.7);
+    border: none;
+    color: #3a0012;
+    font-size: 28px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    z-index: 10;
+    transition: background 0.3s;
+    font-weight: bold;
+  }
+
+  .carousel-btn:hover {
+    background: rgba(255, 255, 255, 1);
+  }
+
+  .carousel-btn.prev {
+    left: 12px;
+  }
+
+  .carousel-btn.next {
+    right: 12px;
+  }
+
+  .carousel-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  .carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background 0.3s;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .carousel-dot.active {
+    background: #ff1f6b;
+    border-color: #fff;
+  }
+
+  .carousel-counter {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 10;
+  }
+
+  /* PROGRESS BAR - ESTILO INSTAGRAM STORIES */
+  .progress-bar-container {
+    display: flex;
+    gap: 4px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar.active::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #ff1f6b, #ff7abf);
+    width: 0%;
+    animation: progressFill 5s linear forwards;
+  }
+
+  @keyframes progressFill {
+    to { width: 100%; }
+  }
+
+  /* GLASSMORPHISM EFFECT */
+  .carousel-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* BOTÕES DE REAÇÃO */
+  .reaction-buttons {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 16px;
+    z-index: 15;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    padding: 16px 24px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .reaction-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reaction-btn:hover {
+    transform: scale(1.2);
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  /* PARTÍCULAS DE REAÇÃO */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    animation: floatUp 2s ease-out forwards;
+  }
+
+  @keyframes floatUp {
+    0% {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-100px) translateX(var(--tx)) scale(0);
+    }
+  }
+
+  /* TYPEWRITER EFFECT */
+  .typewriter {
+    overflow: hidden;
+    border-right: 3px solid var(--accent);
+    white-space: nowrap;
+  }
+
+  .typewriter.finished {
+    border-right: none;
+  }
+
+  /* HIGHLIGHT COM GRADIENTE */
+  .highlight {
+    background: linear-gradient(120deg, #ff1f6b, #ff7abf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  /* CTA BUTTONS */
+  .cta-button {
+    display: inline-block;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #ff1f6b, #ff7abf);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 8px 24px rgba(255, 31, 107, 0.4);
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(255, 31, 107, 0.6);
+  }
+
+  .cta-section {
+    text-align: center;
+    margin-top: 32px;
+    padding: 24px;
+    background: rgba(255, 31, 107, 0.05);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 31, 107, 0.1);
+  }
+
+  /* MODAL DE MENSAGENS ESPECIAIS */
+  .special-message-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .special-message-modal.active {
+    opacity: 1;
+  }
+
+  .special-message-content {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 0;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(255, 31, 107, 0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.8);
+    transition: transform 0.5s ease;
+  }
+
+  .special-message-modal.active .special-message-content {
+    transform: scale(1);
+  }
+
+  .special-message-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .special-message-text {
+    padding: 24px;
+    text-align: center;
+  }
+
+  .special-message-text h3 {
+    color: var(--accent);
+    font-size: 20px;
+    margin: 0 0 12px 0;
+    font-weight: 700;
+  }
+
+  .special-message-text p {
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 16px 0;
+  }
+
+  .special-emoji {
+    font-size: 32px;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<body>
+    <!-- TELA INICIAL -->
+    <div id="gate" class="center">
+        <div class="gate-card" style="max-width:420px;width:100%;text-align:center;">
+            <h1>💌 Uma carta para você</h1>
+            <p class="muted">Você deseja abrir esta carta?</p>
+
+            <div class="controls">
+                <button id="openBtn">Tenha um momento feliz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO DA CARTA -->
+    <main id="app" style="display:none;">
+        <div class="wrap">
+            <div class="card" style="margin-top:0;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(255,31,107,0.3);">
+                <!-- SUA FOTO - CARROSSEL -->
+                <div class="carousel">
+                    <div class="carousel-container">
+                        <!-- PROGRESS BARS -->
+                        <div class="progress-bar-container">
+                            <div class="progress-bar active"></div>
+                            <div class="progress-bar"></div>
+                            <div class="progress-bar"></div>
+                            <div class="progress-bar"></div>
+                        </div>
+
+                        <img class="carousel-img active" src="nanda.png" alt="Foto de Nanda 1" />
+                        <img class="carousel-img" src="nanda2.png" alt="Foto de Nanda 2" />
+                        <img class="carousel-img" src="nanda3.png" alt="Foto de Nanda 3" />
+                        <img class="carousel-img" src="nanda4.png" alt="Foto de Nanda 4" />
+                        
+                        <!-- REACTION BUTTONS -->
+                        <div class="reaction-buttons">
+                            <button class="reaction-btn" onclick="addReaction(event, '💖')">💖</button>
+                            <button class="reaction-btn" onclick="addReaction(event, '🔥')">🔥</button>
+                            <button class="reaction-btn" onclick="addReaction(event, '😍')">😍</button>
+                            <button class="reaction-btn" onclick="addReaction(event, '✨')">✨</button>
+                        </div>
+                        
+                        <div class="carousel-counter">
+                            <span id="currentSlide">1</span> / 4
+                        </div>
+                        
+                        <div class="carousel-dots">
+                            <span class="carousel-dot active" onclick="goToSlide(0)"></span>
+                            <span class="carousel-dot" onclick="goToSlide(1)"></span>
+                            <span class="carousel-dot" onclick="goToSlide(2)"></span>
+                            <span class="carousel-dot" onclick="goToSlide(3)"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="padding:32px 28px;">
+                    <h1 style="text-align:center;margin:0 0 24px;font-size:28px;" class="typewriter" id="titleTypewriter">Para Nanda 💖</h1>
+
+                    <div class="content" style="background:rgba(255,255,255,0.5);padding:24px;border-radius:16px;margin-bottom:24px;border-left:4px solid var(--accent);">
+                        <p style="margin-top:0;font-style:italic;color:var(--accent);font-weight:600;">Nanda, desde que te conheci, não consigo parar de pensar em você… 💫</p>
+                    </div>
+
+                    <div class="content" style="text-align:justify;">
+                        <p>Você é uma mulher incrível, com <span class="highlight">personalidade forte</span> e <span class="highlight">espontânea</span> que me fascina. Sua <span class="highlight">beleza</span> interior e exterior me encanta, e a maneira como enfrenta a vida com <span class="highlight">coragem</span> e <span class="highlight">alegria</span> me deixa admirado.</p>
+                        
+                        <p>Quero conquistar seu coração, Nanda. Ser o motivo do seu sorriso, compartilhar momentos especiais e construir algo bonito juntos. Você é <span class="highlight">única</span>, e o meu interesse por você só cresce a cada dia.</p>
+                        
+                        <p>Sei que às vezes a vida nos distancia, mas nada disso diminui o que sinto. Mesmo nos momentos de silêncio, você está sempre em meus pensamentos. 🤍</p>
+                        
+                        <p>Espero que esta carta chegue ao seu coração e que possamos nos conhecer melhor. Você merece alguém que valorize sua força e sua beleza, e eu quero ser esse alguém. 💕</p>
+                    </div>
+
+                    <div style="text-align:right;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,31,107,0.2);">
+                        <p style="margin:0;color:var(--ink);font-weight:600;font-size:16px;">Com todo o meu carinho e admiração,</p>
+                        <p style="margin:8px 0 0;color:var(--accent);font-size:20px;font-weight:700;">Adimirador Secreto 💌</p>
+                    </div>
+
+
+
+                    <!-- CARD DA MÚSICA -->
+                    <div class="music-card" style="margin-top:28px;">
+                        <div style="display:flex;align-items:center;gap:16px;">
+                            <img src="capamusica.png" style="width:70px;height:70px;border-radius:12px;object-fit:cover;">
+                            <div style="flex:1;">
+                                <div style="font-weight:600;font-size:18px;color:#700;">Streets</div>
+                                <div style="font-size:14px;color:#aa5577;">Doja Cat</div>
+                                <div style="font-size:13px;color:#884;">Duração: 3:42</div>
+                            </div>
+                            <a href="#" target="_blank" style="font-size:22px;color:#ff1f6b;text-decoration:none;">↗</a>
+                        </div>
+                        <audio id="musicPlayer" autoplay hidden>
+                            <source src="Doja Cat - Streets (Official Video) - dojacatVEVO (youtube).mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="rain" class="rain-area" aria-hidden="true"></div>
+    </main>
+
+    <script>
+        // ============ TYPEWRITER EFFECT ============
+        function typeWriter(element, text, speed = 50) {
+            element.textContent = '';
+            let i = 0;
+            const type = () => {
+                if (i < text.length) {
+                    element.insertAdjacentHTML('beforeend', text.charAt(i));
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    element.classList.add('finished');
+                }
+            };
+            type();
+        }
+
+        // ============ CAROUSEL CONTROLS ============
+        let currentSlideIndex = 0;
+        let autoSlideTimer = null;
+        const slides = document.querySelectorAll('.carousel-img');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const progressBars = document.querySelectorAll('.progress-bar');
+        
+        function changeSlide(n) {
+            currentSlideIndex += n;
+            if (currentSlideIndex >= slides.length) {
+                currentSlideIndex = 0;
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = slides.length - 1;
+            }
+            showSlide(currentSlideIndex);
+            resetAutoSlide();
+        }
+
+        function goToSlide(n) {
+            currentSlideIndex = n;
+            showSlide(currentSlideIndex);
+            resetAutoSlide();
+        }
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            progressBars.forEach((bar, idx) => {
+                bar.classList.remove('active');
+                if (idx === n) bar.classList.add('active');
+            });
+            
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+            document.getElementById('currentSlide').textContent = n + 1;
+        }
+
+        function resetAutoSlide() {
+            clearTimeout(autoSlideTimer);
+            autoSlideTimer = setTimeout(() => {
+                changeSlide(1);
+            }, 5000);
+        }
+
+        // ============ REACTION SYSTEM ============
+        function addReaction(event, emoji) {
+            const rect = event.target.getBoundingClientRect();
+            
+            // Cria as partículas de reação
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = emoji;
+                particle.style.left = rect.left + rect.width / 2 + 'px';
+                particle.style.top = rect.top + rect.height / 2 + 'px';
+                
+                const angle = (Math.PI * 2 * i) / 5;
+                const distance = 80;
+                const tx = Math.cos(angle) * distance;
+                particle.style.setProperty('--tx', tx + 'px');
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 2000);
+            }
+            
+            // Mostra a mensagem especial baseada no slide atual
+            showSpecialMessage(currentSlideIndex, emoji);
+        }
+
+        // ============ SISTEMA DE MENSAGENS ESPECIAIS ============
+        function showSpecialMessage(slideIndex, emoji) {
+            const messages = [
+                {
+                    image: 'nanda.png',
+                    title: 'Seu Sorriso Ilumina Meu Dia 💖',
+                    message: 'Cada vez que você sorri, meu coração acelera. Sua alegria é contagiante e me deixa encantado!'
+                },
+                {
+                    image: 'nanda2.png',
+                    title: 'Sua Beleza é Incomparável 😍',
+                    message: 'Você é linda por dentro e por fora. Sua presença me deixa sem palavras, Nanda!'
+                },
+                {
+                    image: 'nanda3.png',
+                    title: 'Admiro Sua Força ✨',
+                    message: 'Sua determinação e coragem me inspiram todos os dias. Você é uma mulher incrível!'
+                },
+                {
+                    image: 'nanda4.png',
+                    title: 'Quero Ser Parte da Sua Vida 💕',
+                    message: 'Sonho em compartilhar momentos especiais com você e construir algo bonito juntos!'
+                }
+            ];
+
+            const messageData = messages[slideIndex];
+            
+            // Cria o modal
+            const modal = document.createElement('div');
+            modal.className = 'special-message-modal';
+            modal.innerHTML = `
+                <div class="special-message-content">
+                    <img src="${messageData.image}" alt="Foto especial" class="special-message-img">
+                    <div class="special-message-text">
+                        <h3>${messageData.title}</h3>
+                        <p>${messageData.message}</p>
+                        <div class="special-emoji">${emoji}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Animação de entrada
+            setTimeout(() => modal.classList.add('active'), 100);
+            
+            // Remove após 4 segundos
+            setTimeout(() => {
+                modal.classList.remove('active');
+                setTimeout(() => modal.remove(), 500);
+            }, 4000);
+        }
+
+        // ============ SWIPE SUPPORT ============
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const carousel = document.querySelector('.carousel-container');
+
+        carousel.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        carousel.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, false);
+
+        function handleSwipe() {
+            if (touchStartX - touchEndX > 50) {
+                changeSlide(1);
+            } else if (touchEndX - touchStartX > 50) {
+                changeSlide(-1);
+            }
+        }
+
+        // ============ CTA WHATSAPP ============
+        function openWhatsApp() {
+            const message = encodeURIComponent('Oi Nanda! 💌 Vi essa carta tão bonita que você fez para mim. Meu coração acelerou! ❤️');
+            window.open(`https://wa.me/?text=${message}`, '_blank');
+        }
+
+        // ============ KEYBOARD NAVIGATION ============
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // ============ MAIN APP INIT ============
+        const gate = document.getElementById("gate");
+        const app = document.getElementById("app");
+        const openBtn = document.getElementById("openBtn");
+        const player = document.getElementById("musicPlayer");
+        const rain = document.getElementById("rain");
+
+        const ICONS = ['💖', '💞', '❤️', '💘', '💕', '🌹'];
+
+        function spawnHeart() {
+            const el = document.createElement('div');
+            el.className = 'heart';
+            el.textContent = ICONS[Math.floor(Math.random() * ICONS.length)];
+
+            const left = Math.random() * 100;
+            const dur = 6 + Math.random() * 6;
+            const sway = 2 + Math.random() * 2;
+            const size = 22 + Math.random() * 16;
+
+            el.style.left = left + 'vw';
+            el.style.fontSize = size + 'px';
+            el.style.animationDuration = dur + 's, ' + sway + 's';
+
+            rain.appendChild(el);
+            setTimeout(() => el.remove(), dur * 1000 + 300);
+        }
+
+        function startRain() {
+            setInterval(spawnHeart, 160);
+            for (let i = 0; i < 25; i++) setTimeout(spawnHeart, i * 60);
+        }
+
+        openBtn.addEventListener("click", () => {
+            gate.style.display = "none";
+            app.style.display = "block";
+            player.play();
+            
+            // Inicia typewriter do título
+            const titleElement = document.getElementById('titleTypewriter');
+            typeWriter(titleElement, 'Para Nanda 💖', 80);
+            
+            // Inicia auto-slide do carrossel
+            resetAutoSlide();
+        });
+
+        // Inicia a chuva de emojis imediatamente ao carregar a página
+        startRain();
+    </script>
+</body>
+</html>
